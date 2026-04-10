@@ -32,8 +32,8 @@ const sliderConfig = {
   },
   exclusivity: {
     leftLetter: '+',
-    rightLetter: '.',
-    defaultLetter: '.'
+    rightLetter: '()',
+    defaultLetter: ''
   }
 };
 
@@ -211,10 +211,18 @@ function updateNamingDisplay() {
   if (versatility.checked && versatility.value > 0) {
     letterCode += versatility.value;
   }
-  
+
+  let prefix = '';
+  let suffix = '';
   if (exclusivity.checked) {
-    letterCode += exclusivity.letter;
+    if (exclusivity.value < 50) {
+      suffix = '+';
+    } else {
+      prefix = '(';
+      suffix = ')';
+    }
   }
+  letterCode = prefix + letterCode + suffix;
 
   if (mode === 'individual') {
     const nameA = document.getElementById('name-a').value || 'A';

@@ -502,7 +502,7 @@ h1 .title-en {
 .slider-track .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 3px;
+  width: 6px;
   height: 100%;
   background: white;
   border: none;
@@ -517,7 +517,7 @@ h1 .title-en {
 }
 
 .slider-track .slider::-moz-range-thumb {
-  width: 3px;
+  width: 6px;
   height: 100%;
   background: white;
   border: none;
