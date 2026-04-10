@@ -76,7 +76,7 @@ body {
 }
 
 .controls-section {
-  width: 100%;
+  width: 360px;
   max-width: 600px;
   padding: 1.5rem;
   background: white;
@@ -132,7 +132,7 @@ h1 .subtitle {
   border-radius: 4px;
   font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
   font-size: 12px;
-  width: 80px;
+  width: 120px;
 }
 
 .input-container input:focus {
