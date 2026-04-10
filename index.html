@@ -17,7 +17,7 @@
     </div>
 
     <div class="controls-section">
-      <h1>ShipFlag Canvas</h1>
+      <h1><span class="title-zh">关系性光谱仪</span><span class="title-en">ShiPectrum Lab</span></h1>
 
       <div class="header-buttons">
         <button id="lang-toggle"><span class="lang-zh active">中</span> / <span class="lang-en">En</span></button>
@@ -87,10 +87,13 @@
       </div>
 
       <div class="tabs">
+        <button class="tab-arrow" id="tab-prev">&#9664;</button>
         <button class="tab-btn active" data-tab="romance">浪漫性</button>
         <button class="tab-btn" data-tab="sexuality">性吸引</button>
         <button class="tab-btn" data-tab="toxicity">毒性</button>
         <button class="tab-btn" data-tab="symbiosis">共生性</button>
+        <button class="tab-btn" data-tab="exclusivity">排他性</button>
+        <button class="tab-arrow" id="tab-next">&#9654;</button>
       </div>
 
       <div class="sliders">
@@ -171,6 +174,22 @@
             <div class="slider-labels">
               <span class="left-label">L</span>
               <span class="right-label">H</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="tab-content" data-content="exclusivity">
+          <div class="slider-group" data-slider="exclusivity">
+            <label>
+              <input type="checkbox" class="enable-checkbox">
+              <span class="slider-label">排他性</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" min="0" max="100" value="0" class="slider">
+            </div>
+            <div class="slider-labels">
+              <span class="left-label">+</span>
+              <span class="right-label">.</span>
             </div>
           </div>
         </div>
