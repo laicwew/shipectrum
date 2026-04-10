@@ -151,7 +151,7 @@ function getSliderValue(sliderName) {
   const slider = group.querySelector('.slider');
 
   if (!checkbox.checked) {
-    return { color: 'rgb(209, 209, 209)', letter: 'Ga' };
+    return { color: 'rgb(209, 209, 209)', letter: 'Ga', sliderPosition: 50 };
   }
 
   if (sliderName === 'versatility') {
@@ -163,7 +163,7 @@ function getSliderValue(sliderName) {
   const letter = position < 0.5 ? config.leftLetter : config.rightLetter;
   const color = interpolateColor(config.leftColor, config.rightColor, position);
 
-  return { color: color, letter: letter };
+  return { color: color, letter: letter, sliderPosition: parseInt(slider.value) };
 }
 
 function updateAll() {
@@ -179,10 +179,27 @@ function updateAll() {
       document.getElementById(id).style.backgroundColor = JOKE_COLOR;
     });
     document.getElementById('versatility-bar').style.width = '0';
+    document.getElementById('star').style.display = 'none';
   } else {
     document.getElementById('stripe-1').style.backgroundColor = romance.color;
     document.getElementById('stripe-2').style.backgroundColor = sexuality.color;
     document.getElementById('stripe-3').style.backgroundColor = toxicity.color;
+
+    const star = document.getElementById('star');
+    const romanceCheckbox = document.querySelector('.slider-group[data-slider="romance"] .enable-checkbox');
+    
+    if (romanceCheckbox.checked) {
+      const stripe1 = document.getElementById('stripe-1');
+      const starSize = 24;
+      const minLeft = 0;
+      const maxLeft = stripe1.offsetWidth - starSize;
+      const position = romance.sliderPosition / 100;
+      const leftPos = minLeft + position * (maxLeft - minLeft);
+      star.style.left = `${leftPos}px`;
+      star.style.display = 'block';
+    } else {
+      star.style.display = 'none';
+    }
 
     const versatilityGroup = document.querySelector('.slider-group[data-slider="versatility"]');
     const versatilityCheckbox = versatilityGroup.querySelector('.enable-checkbox');
