@@ -50,6 +50,7 @@ function init() {
   setupLanguageToggle();
   setupFontSelector();
   setupSaveButton();
+  setupInfoBar();
   updateAll();
 }
 
@@ -111,6 +112,15 @@ function setupSaveButton() {
     link.download = 'flag.png';
     link.href = canvas.toDataURL('image/png');
     link.click();
+  });
+}
+
+function setupInfoBar() {
+  const infoToggle = document.getElementById('info-toggle');
+  const infoBar = document.querySelector('.info-bar');
+  
+  infoToggle.addEventListener('click', () => {
+    infoBar.classList.toggle('expanded');
   });
 }
 
@@ -260,6 +270,10 @@ function updateLanguage() {
   const fontLabel = document.querySelector('.font-label');
   const titleZh = document.querySelector('.title-zh');
   const titleEn = document.querySelector('.title-en');
+  const infoToggleZh = document.querySelector('.info-toggle-text-zh');
+  const infoToggleEn = document.querySelector('.info-toggle-text-en');
+  const infoListZh = document.querySelector('.info-list-zh');
+  const infoListEn = document.querySelector('.info-list-en');
   
   if (isEnglish) {
     langZh.classList.remove('active');
@@ -268,6 +282,10 @@ function updateLanguage() {
     fontLabel.textContent = 'Font:';
     titleZh.style.display = 'none';
     titleEn.style.display = 'inline';
+    infoToggleZh.style.display = 'none';
+    infoToggleEn.style.display = 'inline';
+    infoListZh.style.display = 'none';
+    infoListEn.style.display = 'inline-block';
     tabBtns[0].textContent = 'Romance';
     tabBtns[1].textContent = 'Sexuality';
     tabBtns[2].textContent = 'Toxicity';
@@ -290,6 +308,10 @@ function updateLanguage() {
     fontLabel.textContent = '字体:';
     titleZh.style.display = 'inline';
     titleEn.style.display = 'none';
+    infoToggleZh.style.display = 'inline';
+    infoToggleEn.style.display = 'none';
+    infoListZh.style.display = 'inline-block';
+    infoListEn.style.display = 'none';
     tabBtns[0].textContent = '浪漫性';
     tabBtns[1].textContent = '性吸引';
     tabBtns[2].textContent = '毒性';
