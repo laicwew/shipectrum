@@ -70,13 +70,24 @@ function updateNamingDisplay() {
   const mode = document.querySelector('input[name="naming-mode"]:checked').value;
   const display = document.getElementById('naming-display');
 
+  const romance = getSliderValue('romance');
+  const sexuality = getSliderValue('sexuality');
+  const toxicity = getSliderValue('toxicity');
+  const versatility = getSliderValue('versatility');
+
+  let letterCode = romance.letter + sexuality.letter + toxicity.letter;
+  
+  if (versatility.checked && versatility.value > 0) {
+    letterCode += versatility.value;
+  }
+
   if (mode === 'individual') {
     const nameA = document.getElementById('name-a').value || 'A';
     const nameB = document.getElementById('name-b').value || 'B';
-    display.textContent = `${nameA} × ${nameB}`;
+    display.textContent = `${nameA} × ${nameB} - ${letterCode}`;
   } else {
     const name = document.getElementById('ship-name').value || 'Ship Name';
-    display.textContent = name;
+    display.textContent = `${name} - ${letterCode}`;
   }
 }
 
