@@ -21,8 +21,13 @@ const sliderConfig = {
     defaultLetter: 'Ga'
   },
   versatility: {
-    leftColor: [1, 79, 134],     // Uses sexuality color
+    leftColor: [1, 79, 134],
     rightColor: [173, 40, 49],
+    defaultLetter: 'Ga'
+  },
+  symbiosis: {
+    leftLetter: 'L',
+    rightLetter: 'H',
     defaultLetter: 'Ga'
   }
 };
@@ -73,15 +78,20 @@ function setupNamingMode() {
   const nameB = document.getElementById('name-b');
   const shipName = document.getElementById('ship-name');
 
+  const updateInputVisibility = () => {
+    const checkedRadio = document.querySelector('input[name="naming-mode"]:checked');
+    if (checkedRadio && checkedRadio.value === 'individual') {
+      individualInputs.classList.remove('hidden');
+      shipInputs.classList.add('hidden');
+    } else {
+      individualInputs.classList.add('hidden');
+      shipInputs.classList.remove('hidden');
+    }
+  };
+
   radios.forEach(radio => {
     radio.addEventListener('change', () => {
-      if (radio.value === 'individual') {
-        individualInputs.classList.remove('hidden');
-        shipInputs.classList.add('hidden');
-      } else {
-        individualInputs.classList.add('hidden');
-        shipInputs.classList.remove('hidden');
-      }
+      updateInputVisibility();
       updateNamingDisplay();
     });
   });
@@ -89,17 +99,23 @@ function setupNamingMode() {
   [nameA, nameB, shipName].forEach(input => {
     input.addEventListener('input', updateNamingDisplay);
   });
+
+  const separatorSelect = document.getElementById('separator-select');
+  separatorSelect.addEventListener('change', updateNamingDisplay);
+
+  updateInputVisibility();
 }
 
 function updateNamingDisplay() {
   const mode = document.querySelector('input[name="naming-mode"]:checked').value;
   const display = document.getElementById('naming-display');
+  const separator = document.getElementById('separator-select').value;
 
   if (jokeMode) {
     if (mode === 'individual') {
       const nameA = document.getElementById('name-a').value || 'A';
       const nameB = document.getElementById('name-b').value || 'B';
-      display.textContent = `${nameA} × ${nameB} - JOKE`;
+      display.textContent = `${nameA} ${separator} ${nameB} - JOKE`;
     } else {
       const name = document.getElementById('ship-name').value || 'ShipName';
       display.textContent = `${name} - JOKE`;
@@ -111,8 +127,13 @@ function updateNamingDisplay() {
   const sexuality = getSliderValue('sexuality');
   const toxicity = getSliderValue('toxicity');
   const versatility = getSliderValue('versatility');
+  const symbiosis = getSliderValue('symbiosis');
 
   let letterCode = romance.letter + sexuality.letter + toxicity.letter;
+  
+  if (symbiosis.checked && symbiosis.value > 0) {
+    letterCode += symbiosis.letter;
+  }
   
   if (versatility.checked && versatility.value > 0) {
     letterCode += versatility.value;
@@ -121,7 +142,7 @@ function updateNamingDisplay() {
   if (mode === 'individual') {
     const nameA = document.getElementById('name-a').value || 'A';
     const nameB = document.getElementById('name-b').value || 'B';
-    display.textContent = `${nameA} × ${nameB} - ${letterCode}`;
+    display.textContent = `${nameA} ${separator} ${nameB} - ${letterCode}`;
   } else {
     const name = document.getElementById('ship-name').value || 'ShipName';
     display.textContent = `${name} - ${letterCode}`;
@@ -165,22 +186,33 @@ function setupLanguageToggle() {
 function updateLanguage() {
   const labels = document.querySelectorAll('.slider-label');
   const modeLabels = document.querySelectorAll('.mode-selector label');
+  const langZh = document.querySelector('.lang-zh');
+  const langEn = document.querySelector('.lang-en');
+  const saveBtn = document.getElementById('save-btn');
   
   if (isEnglish) {
+    langZh.classList.remove('active');
+    langEn.classList.add('active');
+    saveBtn.textContent = 'Save Image';
     labels[0].textContent = 'Romance';
     labels[1].textContent = 'Sexuality';
     labels[2].textContent = 'Toxicity';
-    labels[3].textContent = 'Versatility';
-    labels[4].textContent = 'They are a joke and jokes on me';
+    labels[3].textContent = 'Symbiosis';
+    labels[4].textContent = 'Versatility';
+    labels[5].textContent = 'They are a joke and jokes on me';
     modeLabels[0].firstChild.textContent = '';
     modeLabels[0].innerHTML = '<input type="radio" name="naming-mode" value="individual" checked> Individual Mode';
     modeLabels[1].innerHTML = '<input type="radio" name="naming-mode" value="ship"> Ship Mode';
   } else {
+    langZh.classList.add('active');
+    langEn.classList.remove('active');
+    saveBtn.textContent = '保存图片';
     labels[0].textContent = '浪漫性';
     labels[1].textContent = '性吸引';
     labels[2].textContent = '毒性';
-    labels[3].textContent = '可逆性';
-    labels[4].textContent = '这玩意就是个笑话而小丑竟是我自己';
+    labels[3].textContent = '共生性';
+    labels[4].textContent = '可逆性';
+    labels[5].textContent = '这玩意就是个笑话而小丑竟是我自己';
     modeLabels[0].innerHTML = '<input type="radio" name="naming-mode" value="individual" checked> 分称模式';
     modeLabels[1].innerHTML = '<input type="radio" name="naming-mode" value="ship"> 合称模式';
   }
@@ -217,9 +249,12 @@ function getSliderValue(sliderName) {
   const slider = group.querySelector('.slider');
   const sliderPosition = parseInt(slider.value);
 
-  if (sliderName === 'versatility') {
-    const checkbox = document.querySelector('.slider-group[data-slider="versatility"] .enable-checkbox');
-    return { value: sliderPosition, checked: checkbox.checked, sliderName: sliderName };
+  if (sliderName === 'versatility' || sliderName === 'symbiosis') {
+    const checkbox = document.querySelector(`.slider-group[data-slider="${sliderName}"] .enable-checkbox`);
+    const config = sliderConfig[sliderName];
+    const position = sliderPosition / 100;
+    const letter = position < 0.5 ? config.leftLetter : config.rightLetter;
+    return { value: sliderPosition, checked: checkbox.checked, sliderName: sliderName, letter: letter };
   }
 
   const config = sliderConfig[sliderName];
@@ -239,12 +274,13 @@ function updateAll() {
   const sexuality = getSliderValue('sexuality');
   const toxicity = getSliderValue('toxicity');
   const versatility = getSliderValue('versatility');
+  const symbiosis = getSliderValue('symbiosis');
 
-  drawFlag(romance, sexuality, toxicity, versatility);
+  drawFlag(romance, sexuality, toxicity, versatility, symbiosis);
   updateNamingDisplay();
 }
 
-function drawFlag(romance, sexuality, toxicity, versatility) {
+function drawFlag(romance, sexuality, toxicity, versatility, symbiosis) {
   const canvas = document.getElementById('flag-canvas');
   const ctx = canvas.getContext('2d');
   
@@ -271,6 +307,9 @@ function drawFlag(romance, sexuality, toxicity, versatility) {
     ctx.fillRect(0, namingHeight, width, height - namingHeight);
     document.getElementById('versatility-bar').style.width = '0';
   } else {
+    const lineWidth = symbiosis.checked ? Math.min((100 - symbiosis.value) / 100 * 5, 5) : 5;
+    const lineColor = symbiosis.checked ? 'white' : 'black';
+    
     ctx.fillStyle = romance.color;
     ctx.fillRect(0, namingHeight, width, stripeHeight);
     
@@ -288,6 +327,18 @@ function drawFlag(romance, sexuality, toxicity, versatility) {
       document.getElementById('versatility-bar').style.width = `${barWidth * 0.5}px`;
     } else {
       document.getElementById('versatility-bar').style.width = '0';
+    }
+    
+    if (lineWidth > 0) {
+      ctx.fillStyle = lineColor;
+      ctx.fillRect(0, namingHeight + stripeHeight - lineWidth / 2, width, lineWidth);
+      ctx.fillRect(0, namingHeight + stripeHeight * 2 - lineWidth / 2, width, lineWidth);
+      
+      if (versatility.checked && versatility.value > 0) {
+        const barWidth = stripeHeight * (versatility.value / 100);
+        ctx.fillRect(width * 0.25 - lineWidth / 2, namingHeight, lineWidth, height - namingHeight);
+        ctx.fillRect(width * 0.25 + barWidth - lineWidth / 2, namingHeight, lineWidth, height - namingHeight);
+      }
     }
     
     drawStar(ctx, romance, width, namingHeight, stripeHeight);

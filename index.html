@@ -17,7 +17,12 @@
     </div>
 
     <div class="controls-section">
-      <h1>Shipflag Studio<br><span class="subtitle">船旗作坊</span></h1>
+      <h1>ShipFlag Canvas</h1>
+
+      <div class="header-buttons">
+        <button id="lang-toggle"><span class="lang-zh active">中</span> / <span class="lang-en">En</span></button>
+        <button id="save-btn">保存图片</button>
+      </div>
 
       <div class="naming-controls">
         <div class="mode-selector">
@@ -33,7 +38,11 @@
 
         <div class="input-container" id="individual-inputs">
           <input type="text" id="name-a" maxlength="10" placeholder="A">
-          <span class="separator">×</span>
+          <select id="separator-select">
+            <option value="×">×</option>
+            <option value="/">/</option>
+            <option value="&">&</option>
+          </select>
           <input type="text" id="name-b" maxlength="10" placeholder="B">
         </div>
 
@@ -64,7 +73,7 @@
             <option value="Courier New">Courier New</option>
             <option value="Consolas">Consolas</option>
             <option value="monospace">monospace</option>
-            <option value="impact">impact</option>
+            <option value="impact">Impact</option>
             <option value="Comic Sans MS">Comic Sans MS</option>
           </select>
         </div>
@@ -116,6 +125,20 @@
           </div>
         </div>
 
+        <div class="slider-group" data-slider="symbiosis">
+          <label>
+            <input type="checkbox" class="enable-checkbox">
+            <span class="slider-label">共生性</span>
+          </label>
+          <div class="slider-track">
+            <input type="range" min="0" max="100" value="0" class="slider">
+          </div>
+          <div class="slider-labels">
+            <span class="left-label">L</span>
+            <span class="right-label">H</span>
+          </div>
+        </div>
+
         <div class="slider-group" data-slider="versatility">
           <label>
             <input type="checkbox" class="enable-checkbox">
@@ -124,6 +147,11 @@
           <div class="slider-track">
             <input type="range" min="0" max="100" value="0" class="slider">
           </div>
+          <div class="slider-labels">
+            <span class="left-label">0</span>
+            <span class="right-label">100</span>
+          </div>
+        </div>
         </div>
 
         <div class="slider-group" data-slider="joke">
@@ -132,14 +160,6 @@
             <span class="slider-label">这玩意就是个笑话而小丑竟是我自己</span>
           </label>
         </div>
-      </div>
-
-      <div class="language-toggle">
-        <button id="lang-toggle">English / 中文</button>
-      </div>
-
-      <div class="save-button">
-        <button id="save-btn">保存为图片</button>
       </div>
     </div>
   </div>

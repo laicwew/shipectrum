@@ -317,7 +317,8 @@ h1 .subtitle {
   display: none;
 }
 
-.slider-group[data-slider="versatility"] .slider-track {
+.slider-group[data-slider="versatility"] .slider-track,
+.slider-group[data-slider="symbiosis"] .slider-track {
   background: #e0e0e0;
 }
 
@@ -333,14 +334,14 @@ h1 .subtitle {
   pointer-events: none;
 }
 
-.language-toggle {
-  margin-top: 1.5rem;
-  padding-top: 1rem;
-  border-top: 1px solid #eee;
-  text-align: center;
+.header-buttons {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-.language-toggle button {
+.header-buttons button {
+  flex: 1;
   padding: 0.5rem 1rem;
   background: #f0f0f0;
   border: none;
@@ -351,29 +352,21 @@ h1 .subtitle {
   transition: background 0.2s;
 }
 
-.language-toggle button:hover {
+.header-buttons button .lang-zh.active,
+.header-buttons button .lang-en.active {
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #333;
+}
+
+.header-buttons button .lang-zh,
+.header-buttons button .lang-en {
+  color: #999;
+}
+}
+
+.header-buttons button:hover {
   background: #e0e0e0;
-}
-
-.save-button {
-  margin-top: 1rem;
-  text-align: center;
-}
-
-.save-button button {
-  padding: 0.6rem 1.2rem;
-  background: #333;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-  font-family: inherit;
-  font-size: 0.9rem;
-  transition: background 0.2s;
-}
-
-.save-button button:hover {
-  background: #555;
 }
 
 @media (max-width: 768px) {
