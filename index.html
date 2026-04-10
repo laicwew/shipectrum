@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShipDynamics Flag Studio 船旗作坊</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="flag-section">
+      <div class="flag">
+        <div class="naming-area" id="naming-display">
+          <!-- Display area for naming content -->
+        </div>
+        <div class="flag-stripes" id="flag-stripes">
+          <div class="stripe" id="stripe-1"></div>
+          <div class="stripe" id="stripe-2"></div>
+          <div class="stripe" id="stripe-3"></div>
+          <div class="versatility-bar" id="versatility-bar"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-section">
+      <h1>Shipflag Studio<br><span class="subtitle">船旗作坊</span></h1>
+
+      <div class="naming-controls">
+        <div class="mode-selector">
+          <label>
+            <input type="radio" name="naming-mode" value="individual" checked>
+            分称模式
+          </label>
+          <label>
+            <input type="radio" name="naming-mode" value="ship">
+            合称模式
+          </label>
+        </div>
+
+        <div class="input-container" id="individual-inputs">
+          <input type="text" id="name-a" maxlength="10" placeholder="A">
+          <span class="separator">×</span>
+          <input type="text" id="name-b" maxlength="10" placeholder="B">
+        </div>
+
+        <div class="input-container hidden" id="ship-inputs">
+          <input type="text" id="ship-name" maxlength="20" placeholder="Ship Name">
+        </div>
+      </div>
+
+      <div class="sliders">
+        <div class="slider-group" data-slider="romance">
+          <label>
+            <input type="checkbox" class="enable-checkbox">
+            <span class="slider-label">浪漫属性</span>
+          </label>
+          <div class="slider-track">
+            <div class="slider-gradient" style="background: linear-gradient(to right, #F48C06, #FFAFCC);"></div>
+            <input type="range" min="0" max="100" value="50" class="slider">
+          </div>
+          <div class="slider-labels">
+            <span class="left-label">O</span>
+            <span class="right-label">Pi</span>
+          </div>
+        </div>
+
+        <div class="slider-group" data-slider="sexuality">
+          <label>
+            <input type="checkbox" class="enable-checkbox">
+            <span class="slider-label">性向往度</span>
+          </label>
+          <div class="slider-track">
+            <div class="slider-gradient" style="background: linear-gradient(to right, #014F86, #AD2831);"></div>
+            <input type="range" min="0" max="100" value="50" class="slider">
+          </div>
+          <div class="slider-labels">
+            <span class="left-label">B</span>
+            <span class="right-label">R</span>
+          </div>
+        </div>
+
+        <div class="slider-group" data-slider="toxicity">
+          <label>
+            <input type="checkbox" class="enable-checkbox">
+            <span class="slider-label">毒性</span>
+          </label>
+          <div class="slider-track">
+            <div class="slider-gradient" style="background: linear-gradient(to right, #A7C957, #3C096C);"></div>
+            <input type="range" min="0" max="100" value="50" class="slider">
+          </div>
+          <div class="slider-labels">
+            <span class="left-label">Ge</span>
+            <span class="right-label">Pu</span>
+          </div>
+        </div>
+
+        <div class="slider-group" data-slider="versatility">
+          <label>
+            <input type="checkbox" class="enable-checkbox">
+            <span class="slider-label">可逆性</span>
+          </label>
+          <div class="slider-track">
+            <input type="range" min="0" max="100" value="0" class="slider">
+          </div>
+        </div>
+
+        <div class="slider-group" data-slider="joke">
+          <label>
+            <input type="checkbox" class="enable-checkbox">
+            <span class="slider-label">这玩意就是个笑话而小丑竟是我自己</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="language-toggle">
+        <button id="lang-toggle">English / 中文</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
