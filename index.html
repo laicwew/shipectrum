@@ -10,21 +10,9 @@
   <div class="container">
     <div class="flag-section">
       <div class="flag">
-        <div class="naming-area" id="naming-display">
-          <!-- Display area for naming content -->
-        </div>
-        <div class="flag-stripes" id="flag-stripes">
-          <div class="stripe" id="stripe-1">
-            <div class="star" id="star-romance"></div>
-          </div>
-          <div class="stripe" id="stripe-2">
-            <div class="star" id="star-sexuality"></div>
-          </div>
-          <div class="stripe" id="stripe-3">
-            <div class="star" id="star-toxicity"></div>
-          </div>
-          <div class="versatility-bar" id="versatility-bar"></div>
-        </div>
+        <canvas id="flag-canvas" width="600" height="420"></canvas>
+        <div class="versatility-bar" id="versatility-bar"></div>
+        <div class="naming-display" id="naming-display"></div>
       </div>
     </div>
 
@@ -149,9 +137,14 @@
       <div class="language-toggle">
         <button id="lang-toggle">English / 中文</button>
       </div>
+
+      <div class="save-button">
+        <button id="save-btn">保存为图片</button>
+      </div>
     </div>
   </div>
 
+  <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

@@ -38,7 +38,20 @@ function init() {
   setupSliders();
   setupLanguageToggle();
   setupFontSelector();
+  setupSaveButton();
   updateAll();
+}
+
+function setupSaveButton() {
+  const saveBtn = document.getElementById('save-btn');
+  
+  saveBtn.addEventListener('click', () => {
+    const canvas = document.getElementById('flag-canvas');
+    const link = document.createElement('a');
+    link.download = 'flag.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  });
 }
 
 function setupFontSelector() {
@@ -206,7 +219,7 @@ function getSliderValue(sliderName) {
 
   if (sliderName === 'versatility') {
     const checkbox = document.querySelector('.slider-group[data-slider="versatility"] .enable-checkbox');
-    return { value: sliderPosition, checked: checkbox.checked };
+    return { value: sliderPosition, checked: checkbox.checked, sliderName: sliderName };
   }
 
   const config = sliderConfig[sliderName];
@@ -214,11 +227,11 @@ function getSliderValue(sliderName) {
   const letter = position < 0.5 ? config.leftLetter : config.rightLetter;
 
   if (!checkbox.checked) {
-    return { color: 'rgb(209, 209, 209)', letter: 'Ga', sliderPosition: sliderPosition, checked: false };
+    return { color: 'rgb(209, 209, 209)', letter: 'Ga', sliderPosition: sliderPosition, checked: false, sliderName: sliderName };
   }
 
   const color = interpolateColor(config.leftColor, config.rightColor, position);
-  return { color: color, letter: letter, sliderPosition: sliderPosition, checked: true };
+  return { color: color, letter: letter, sliderPosition: sliderPosition, checked: true, sliderName: sliderName };
 }
 
 function updateAll() {
@@ -227,44 +240,91 @@ function updateAll() {
   const toxicity = getSliderValue('toxicity');
   const versatility = getSliderValue('versatility');
 
-  const stripes = ['stripe-1', 'stripe-2', 'stripe-3'];
-
-  if (jokeMode) {
-    stripes.forEach(id => {
-      document.getElementById(id).style.backgroundColor = JOKE_COLOR;
-    });
-    document.getElementById('versatility-bar').style.width = '0';
-    ['star-romance', 'star-sexuality', 'star-toxicity'].forEach(id => {
-      document.getElementById(id).style.display = 'none';
-    });
-  } else {
-    document.getElementById('stripe-1').style.backgroundColor = romance.color;
-    document.getElementById('stripe-2').style.backgroundColor = sexuality.color;
-    document.getElementById('stripe-3').style.backgroundColor = toxicity.color;
-
-    updateStar('star-romance', 'stripe-1', romance, 'romance');
-    updateStar('star-sexuality', 'stripe-2', sexuality, 'sexuality');
-    updateStar('star-toxicity', 'stripe-3', toxicity, 'toxicity');
-
-    const versatilityGroup = document.querySelector('.slider-group[data-slider="versatility"]');
-    const versatilityCheckbox = versatilityGroup.querySelector('.enable-checkbox');
-    const versatilityBar = document.getElementById('versatility-bar');
-
-    const sexualityRaw = getSliderValue('sexuality');
-    const sexualityColor = sexualityRaw.color;
-
-    if (versatilityCheckbox.checked && versatility.value > 0) {
-      versatilityBar.style.backgroundColor = sexualityColor;
-      const stripesContainer = document.querySelector('.flag-stripes');
-      const stripeHeight = stripesContainer.offsetHeight / 3;
-      const maxWidth = stripeHeight * (versatility.value / 100);
-      versatilityBar.style.width = `${maxWidth}px`;
-    } else {
-      versatilityBar.style.width = '0';
-    }
-  }
-
+  drawFlag(romance, sexuality, toxicity, versatility);
   updateNamingDisplay();
+}
+
+function drawFlag(romance, sexuality, toxicity, versatility) {
+  const canvas = document.getElementById('flag-canvas');
+  const ctx = canvas.getContext('2d');
+  
+  const namingArea = document.getElementById('naming-display');
+  const namingText = namingArea.textContent;
+  const namingFont = namingArea.style.fontFamily || 'Microsoft YaHei';
+  
+  const width = canvas.width;
+  const height = canvas.height;
+  const namingHeight = 60;
+  const stripeHeight = (height - namingHeight) / 3;
+  
+  ctx.fillStyle = 'black';
+  ctx.fillRect(0, 0, width, namingHeight);
+  
+  ctx.fillStyle = 'white';
+  ctx.font = `16px ${namingFont}`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(namingText, width / 2, namingHeight / 2);
+  
+  if (jokeMode) {
+    ctx.fillStyle = JOKE_COLOR;
+    ctx.fillRect(0, namingHeight, width, height - namingHeight);
+    document.getElementById('versatility-bar').style.width = '0';
+  } else {
+    ctx.fillStyle = romance.color;
+    ctx.fillRect(0, namingHeight, width, stripeHeight);
+    
+    ctx.fillStyle = sexuality.color;
+    ctx.fillRect(0, namingHeight + stripeHeight, width, stripeHeight);
+    
+    ctx.fillStyle = toxicity.color;
+    ctx.fillRect(0, namingHeight + stripeHeight * 2, width, stripeHeight);
+    
+    if (versatility.checked && versatility.value > 0) {
+      const barWidth = stripeHeight * (versatility.value / 100);
+      ctx.fillStyle = sexuality.color;
+      ctx.fillRect(width * 0.25, namingHeight, barWidth, height - namingHeight);
+      
+      document.getElementById('versatility-bar').style.width = `${barWidth * 0.5}px`;
+    } else {
+      document.getElementById('versatility-bar').style.width = '0';
+    }
+    
+    drawStar(ctx, romance, width, namingHeight, stripeHeight);
+    drawStar(ctx, sexuality, width, namingHeight + stripeHeight, stripeHeight);
+    drawStar(ctx, toxicity, width, namingHeight + stripeHeight * 2, stripeHeight);
+  }
+}
+
+function drawStar(ctx, sliderData, canvasWidth, yOffset, stripeHeight) {
+  const checkbox = document.querySelector(`.slider-group[data-slider="${sliderData.sliderName}"] .enable-checkbox`);
+  
+  if (!checkbox || !checkbox.checked) return;
+  
+  const starSize = 48;
+  const minLeft = 0;
+  const maxLeft = canvasWidth - starSize;
+  const position = sliderData.sliderPosition / 100;
+  const leftPos = minLeft + position * (maxLeft - minLeft);
+  
+  const centerX = leftPos + starSize / 2;
+  const centerY = yOffset + stripeHeight / 2;
+  
+  ctx.fillStyle = 'white';
+  ctx.beginPath();
+  const outerRadius = starSize / 2;
+  const innerRadius = outerRadius * 0.4;
+  
+  for (let i = 0; i < 10; i++) {
+    const radius = i % 2 === 0 ? outerRadius : innerRadius;
+    const angle = (i * 36 - 90) * Math.PI / 180;
+    const x = centerX + radius * Math.cos(angle);
+    const y = centerY + radius * Math.sin(angle);
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
 }
 
 document.addEventListener('DOMContentLoaded', init);
