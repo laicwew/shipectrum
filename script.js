@@ -117,15 +117,19 @@ function setupSaveButton() {
 function setupFontSelector() {
   const fontSelect = document.getElementById('font-select');
   const namingArea = document.getElementById('naming-display');
-  const title = document.querySelector('h1');
+  const body = document.body;
   
   fontSelect.addEventListener('change', () => {
-    namingArea.style.fontFamily = fontSelect.value;
-    title.style.fontFamily = fontSelect.value;
+    const font = fontSelect.value;
+    body.style.fontFamily = font;
+    namingArea.style.fontFamily = font;
+    document.querySelectorAll('input, select').forEach(input => input.style.fontFamily = font);
   });
   
-  namingArea.style.fontFamily = fontSelect.value;
-  title.style.fontFamily = fontSelect.value;
+  const font = fontSelect.value;
+  body.style.fontFamily = font;
+  namingArea.style.fontFamily = font;
+  document.querySelectorAll('input, select').forEach(input => input.style.fontFamily = font);
 }
 
 function setupNamingMode() {
