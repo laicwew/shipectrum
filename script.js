@@ -209,11 +209,13 @@ function updateLanguage() {
   const langZh = document.querySelector('.lang-zh');
   const langEn = document.querySelector('.lang-en');
   const saveBtn = document.getElementById('save-btn');
+  const fontLabel = document.querySelector('.font-label');
   
   if (isEnglish) {
     langZh.classList.remove('active');
     langEn.classList.add('active');
     saveBtn.textContent = 'Save Image';
+    fontLabel.textContent = 'Font:';
     tabBtns[0].textContent = 'Romance';
     tabBtns[1].textContent = 'Sexuality';
     tabBtns[2].textContent = 'Toxicity';
@@ -231,6 +233,7 @@ function updateLanguage() {
     langZh.classList.add('active');
     langEn.classList.remove('active');
     saveBtn.textContent = '保存图片';
+    fontLabel.textContent = '字体:';
     tabBtns[0].textContent = '浪漫性';
     tabBtns[1].textContent = '性吸引';
     tabBtns[2].textContent = '毒性';
