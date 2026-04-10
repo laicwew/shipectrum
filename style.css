@@ -28,8 +28,44 @@ body {
   max-width: 1400px;
 }
 
+.lang-toggle-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 100;
+}
+
+.lang-toggle-container button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.5rem;
+  color: #333;
+}
+
+.lang-toggle-container button:hover {
+  background: rgba(0,0,0,0.05);
+  border-radius: 4px;
+}
+
+.lang-toggle-container .lang-zh.active,
+.lang-toggle-container .lang-en.active {
+  font-weight: bold;
+  color: #333;
+}
+
+.lang-toggle-container .lang-zh,
+.lang-toggle-container .lang-en {
+  color: #888;
+}
+
 .flag-section {
   flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 1rem;
 }
 
 .flag {
@@ -123,6 +159,42 @@ body {
   background: white;
   border-radius: 12px;
   box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+.controls-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.controls-header h1 {
+  margin-bottom: 0;
+}
+
+.lang-toggle-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 0.3rem 0.5rem;
+  color: #666;
+  border-radius: 4px;
+}
+
+.lang-toggle-btn:hover {
+  background: #f0f0f0;
+}
+
+.lang-toggle-btn .lang-zh.active,
+.lang-toggle-btn .lang-en.active {
+  font-weight: bold;
+  color: #333;
+}
+
+.lang-toggle-container {
+  display: none;
 }
 
 h1 {
@@ -430,15 +502,13 @@ h1 .title-en {
 .slider-track .slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 20px;
-  height: 20px;
+  width: 3px;
+  height: 100%;
   background: white;
-  border: 2px solid #666;
-  border-radius: 50%;
+  border: none;
   cursor: pointer;
   position: relative;
   z-index: 10;
-  margin-top: -2px;
 }
 
 .slider-track .slider::-moz-range-track {
@@ -447,11 +517,10 @@ h1 .title-en {
 }
 
 .slider-track .slider::-moz-range-thumb {
-  width: 20px;
-  height: 20px;
+  width: 3px;
+  height: 100%;
   background: white;
-  border: 2px solid #666;
-  border-radius: 50%;
+  border: none;
   cursor: pointer;
   position: relative;
   z-index: 10;
@@ -490,13 +559,12 @@ h1 .title-en {
 
 .header-buttons {
   display: flex;
-  gap: 1rem;
+  justify-content: center;
   margin-bottom: 1.5rem;
 }
 
 .header-buttons button {
-  flex: 1;
-  padding: 0.5rem 1rem;
+  padding: 0.5rem 2rem;
   background: #f0f0f0;
   border: none;
   border-radius: 4px;
@@ -504,19 +572,6 @@ h1 .title-en {
   font-family: inherit;
   font-size: 0.9rem;
   transition: background 0.2s;
-}
-
-.header-buttons button .lang-zh.active,
-.header-buttons button .lang-en.active {
-  font-size: 1.1rem;
-  font-weight: bold;
-  color: #333;
-}
-
-.header-buttons button .lang-zh,
-.header-buttons button .lang-en {
-  color: #999;
-}
 }
 
 .header-buttons button:hover {
@@ -538,6 +593,10 @@ h1 .title-en {
 
   .mode-selector label {
     font-size: 1rem;
+  }
+
+  .font-selector {
+    display: none;
   }
 
   .tab-btn {

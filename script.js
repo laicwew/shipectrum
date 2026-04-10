@@ -235,8 +235,14 @@ function setupSliders() {
     const slider = group.querySelector('.slider');
 
     if (checkbox) {
+      if (!checkbox.checked && slider) {
+        group.classList.add('disabled');
+        slider.disabled = true;
+      }
+
       checkbox.addEventListener('change', () => {
         if (slider) {
+          slider.disabled = !checkbox.checked;
           group.classList.toggle('disabled', !checkbox.checked);
         }
         if (sliderName === 'joke') {
