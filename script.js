@@ -41,10 +41,29 @@ let jokeMode = false;
 function init() {
   setupNamingMode();
   setupSliders();
+  setupTabs();
   setupLanguageToggle();
   setupFontSelector();
   setupSaveButton();
   updateAll();
+}
+
+function setupTabs() {
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetTab = btn.dataset.tab;
+
+      tabBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      tabContents.forEach(content => {
+        content.classList.toggle('active', content.dataset.content === targetTab);
+      });
+    });
+  });
 }
 
 function setupSaveButton() {
@@ -185,6 +204,7 @@ function setupLanguageToggle() {
 
 function updateLanguage() {
   const labels = document.querySelectorAll('.slider-label');
+  const tabBtns = document.querySelectorAll('.tab-btn');
   const modeLabels = document.querySelectorAll('.mode-selector label');
   const langZh = document.querySelector('.lang-zh');
   const langEn = document.querySelector('.lang-en');
@@ -194,12 +214,16 @@ function updateLanguage() {
     langZh.classList.remove('active');
     langEn.classList.add('active');
     saveBtn.textContent = 'Save Image';
-    labels[0].textContent = 'Romance';
-    labels[1].textContent = 'Sexuality';
-    labels[2].textContent = 'Toxicity';
-    labels[3].textContent = 'Symbiosis';
-    labels[4].textContent = 'Versatility';
-    labels[5].textContent = 'They are a joke and jokes on me';
+    tabBtns[0].textContent = 'Romance';
+    tabBtns[1].textContent = 'Sexuality';
+    tabBtns[2].textContent = 'Toxicity';
+    tabBtns[3].textContent = 'Symbiosis';
+    labels[0].textContent = 'They are a joke and jokes on me';
+    labels[1].textContent = 'Romance';
+    labels[2].textContent = 'Sexuality';
+    labels[3].textContent = 'Versatility';
+    labels[4].textContent = 'Toxicity';
+    labels[5].textContent = 'Symbiosis';
     modeLabels[0].firstChild.textContent = '';
     modeLabels[0].innerHTML = '<input type="radio" name="naming-mode" value="individual" checked> Individual Mode';
     modeLabels[1].innerHTML = '<input type="radio" name="naming-mode" value="ship"> Ship Mode';
@@ -207,12 +231,16 @@ function updateLanguage() {
     langZh.classList.add('active');
     langEn.classList.remove('active');
     saveBtn.textContent = '保存图片';
-    labels[0].textContent = '浪漫性';
-    labels[1].textContent = '性吸引';
-    labels[2].textContent = '毒性';
-    labels[3].textContent = '共生性';
-    labels[4].textContent = '可逆性';
-    labels[5].textContent = '这玩意就是个笑话而小丑竟是我自己';
+    tabBtns[0].textContent = '浪漫性';
+    tabBtns[1].textContent = '性吸引';
+    tabBtns[2].textContent = '毒性';
+    tabBtns[3].textContent = '共生性';
+    labels[0].textContent = '这玩意就是个笑话而小丑竟是我自己';
+    labels[1].textContent = '浪漫性';
+    labels[2].textContent = '性吸引';
+    labels[3].textContent = '可逆性';
+    labels[4].textContent = '毒性';
+    labels[5].textContent = '共生性';
     modeLabels[0].innerHTML = '<input type="radio" name="naming-mode" value="individual" checked> 分称模式';
     modeLabels[1].innerHTML = '<input type="radio" name="naming-mode" value="ship"> 合称模式';
   }
@@ -250,7 +278,6 @@ function getSliderValue(sliderName) {
   const sliderPosition = parseInt(slider.value);
 
   if (sliderName === 'versatility' || sliderName === 'symbiosis') {
-    const checkbox = document.querySelector(`.slider-group[data-slider="${sliderName}"] .enable-checkbox`);
     const config = sliderConfig[sliderName];
     const position = sliderPosition / 100;
     const letter = position < 0.5 ? config.leftLetter : config.rightLetter;

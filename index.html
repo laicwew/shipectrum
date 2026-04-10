@@ -79,86 +79,100 @@
         </div>
       </div>
 
+      <div class="slider-group" data-slider="joke">
+        <label>
+          <input type="checkbox" class="enable-checkbox">
+          <span class="slider-label">这玩意就是个笑话而小丑竟是我自己</span>
+        </label>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="romance">浪漫性</button>
+        <button class="tab-btn" data-tab="sexuality">性吸引</button>
+        <button class="tab-btn" data-tab="toxicity">毒性</button>
+        <button class="tab-btn" data-tab="symbiosis">共生性</button>
+      </div>
+
       <div class="sliders">
-        <div class="slider-group" data-slider="romance">
-          <label>
-            <input type="checkbox" class="enable-checkbox">
-            <span class="slider-label">浪漫性</span>
-          </label>
-          <div class="slider-track">
-            <div class="slider-gradient" style="background: linear-gradient(to right, #F48C06, #FFAFCC);"></div>
-            <input type="range" min="0" max="100" value="50" class="slider">
-          </div>
-          <div class="slider-labels">
-            <span class="left-label">O</span>
-            <span class="right-label">Pi</span>
-          </div>
-        </div>
-
-        <div class="slider-group" data-slider="sexuality">
-          <label>
-            <input type="checkbox" class="enable-checkbox">
-            <span class="slider-label">性吸引</span>
-          </label>
-          <div class="slider-track">
-            <div class="slider-gradient" style="background: linear-gradient(to right, #014F86, #AD2831);"></div>
-            <input type="range" min="0" max="100" value="50" class="slider">
-          </div>
-          <div class="slider-labels">
-            <span class="left-label">B</span>
-            <span class="right-label">R</span>
+        <div class="tab-content active" data-content="romance">
+          <div class="slider-group" data-slider="romance">
+            <label>
+              <input type="checkbox" class="enable-checkbox">
+              <span class="slider-label">浪漫性</span>
+            </label>
+            <div class="slider-track">
+              <div class="slider-gradient" style="background: linear-gradient(to right, #F48C06, #FFAFCC);"></div>
+              <input type="range" min="0" max="100" value="50" class="slider">
+            </div>
+            <div class="slider-labels">
+              <span class="left-label">O</span>
+              <span class="right-label">Pi</span>
+            </div>
           </div>
         </div>
 
-        <div class="slider-group" data-slider="toxicity">
-          <label>
-            <input type="checkbox" class="enable-checkbox">
-            <span class="slider-label">毒性</span>
-          </label>
-          <div class="slider-track">
-            <div class="slider-gradient" style="background: linear-gradient(to right, #A7C957, #3C096C);"></div>
-            <input type="range" min="0" max="100" value="50" class="slider">
+        <div class="tab-content" data-content="sexuality">
+          <div class="slider-group" data-slider="sexuality">
+            <label>
+              <input type="checkbox" class="enable-checkbox">
+              <span class="slider-label">性吸引</span>
+            </label>
+            <div class="slider-track">
+              <div class="slider-gradient" style="background: linear-gradient(to right, #014F86, #AD2831);"></div>
+              <input type="range" min="0" max="100" value="50" class="slider">
+            </div>
+            <div class="slider-labels">
+              <span class="left-label">B</span>
+              <span class="right-label">R</span>
+            </div>
           </div>
-          <div class="slider-labels">
-            <span class="left-label">Ge</span>
-            <span class="right-label">Pu</span>
+
+          <div class="slider-group" data-slider="versatility">
+            <label>
+              <input type="checkbox" class="enable-checkbox">
+              <span class="slider-label">可逆性</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" min="0" max="100" value="0" class="slider">
+            </div>
+            <div class="slider-labels">
+              <span class="left-label">0</span>
+              <span class="right-label">100</span>
+            </div>
           </div>
         </div>
 
-        <div class="slider-group" data-slider="symbiosis">
-          <label>
-            <input type="checkbox" class="enable-checkbox">
-            <span class="slider-label">共生性</span>
-          </label>
-          <div class="slider-track">
-            <input type="range" min="0" max="100" value="0" class="slider">
-          </div>
-          <div class="slider-labels">
-            <span class="left-label">L</span>
-            <span class="right-label">H</span>
+        <div class="tab-content" data-content="toxicity">
+          <div class="slider-group" data-slider="toxicity">
+            <label>
+              <input type="checkbox" class="enable-checkbox">
+              <span class="slider-label">毒性</span>
+            </label>
+            <div class="slider-track">
+              <div class="slider-gradient" style="background: linear-gradient(to right, #A7C957, #3C096C);"></div>
+              <input type="range" min="0" max="100" value="50" class="slider">
+            </div>
+            <div class="slider-labels">
+              <span class="left-label">Ge</span>
+              <span class="right-label">Pu</span>
+            </div>
           </div>
         </div>
 
-        <div class="slider-group" data-slider="versatility">
-          <label>
-            <input type="checkbox" class="enable-checkbox">
-            <span class="slider-label">可逆性</span>
-          </label>
-          <div class="slider-track">
-            <input type="range" min="0" max="100" value="0" class="slider">
+        <div class="tab-content" data-content="symbiosis">
+          <div class="slider-group" data-slider="symbiosis">
+            <label>
+              <input type="checkbox" class="enable-checkbox">
+              <span class="slider-label">共生性</span>
+            </label>
+            <div class="slider-track">
+              <input type="range" min="0" max="100" value="0" class="slider">
+            </div>
+            <div class="slider-labels">
+              <span class="left-label">L</span>
+              <span class="right-label">H</span>
+            </div>
           </div>
-          <div class="slider-labels">
-            <span class="left-label">0</span>
-            <span class="right-label">100</span>
-          </div>
-        </div>
-        </div>
-
-        <div class="slider-group" data-slider="joke">
-          <label>
-            <input type="checkbox" class="enable-checkbox">
-            <span class="slider-label">这玩意就是个笑话而小丑竟是我自己</span>
-          </label>
         </div>
       </div>
     </div>
