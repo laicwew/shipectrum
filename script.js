@@ -176,8 +176,8 @@ function updateLanguage() {
     modeLabels[0].innerHTML = '<input type="radio" name="naming-mode" value="individual" checked> Individual Mode';
     modeLabels[1].innerHTML = '<input type="radio" name="naming-mode" value="ship"> Ship Mode';
   } else {
-    labels[0].textContent = '浪漫属性';
-    labels[1].textContent = '性向往度';
+    labels[0].textContent = '浪漫性';
+    labels[1].textContent = '性吸引';
     labels[2].textContent = '毒性';
     labels[3].textContent = '可逆性';
     labels[4].textContent = '这玩意就是个笑话而小丑竟是我自己';
@@ -261,7 +261,7 @@ function drawFlag(romance, sexuality, toxicity, versatility) {
   ctx.fillRect(0, 0, width, namingHeight);
   
   ctx.fillStyle = 'white';
-  ctx.font = `16px ${namingFont}`;
+  ctx.font = `20px ${namingFont}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(namingText, width / 2, namingHeight / 2);
