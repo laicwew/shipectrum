@@ -47,7 +47,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  font-size: 16px;
   font-family: "Microsoft YaHei", "微软雅黑", sans-serif;
 }
 
@@ -150,6 +150,32 @@ h1 .subtitle {
 }
 
 .input-container input:focus {
+  outline: none;
+  border-color: #666;
+}
+
+.font-selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.font-selector label {
+  font-size: 0.9rem;
+  color: #333;
+}
+
+.font-selector select {
+  padding: 0.4rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.font-selector select:focus {
   outline: none;
   border-color: #666;
 }

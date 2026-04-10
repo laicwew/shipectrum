@@ -37,7 +37,19 @@ function init() {
   setupNamingMode();
   setupSliders();
   setupLanguageToggle();
+  setupFontSelector();
   updateAll();
+}
+
+function setupFontSelector() {
+  const fontSelect = document.getElementById('font-select');
+  const namingArea = document.getElementById('naming-display');
+  
+  fontSelect.addEventListener('change', () => {
+    namingArea.style.fontFamily = fontSelect.value;
+  });
+  
+  namingArea.style.fontFamily = fontSelect.value;
 }
 
 function setupNamingMode() {
@@ -70,6 +82,18 @@ function updateNamingDisplay() {
   const mode = document.querySelector('input[name="naming-mode"]:checked').value;
   const display = document.getElementById('naming-display');
 
+  if (jokeMode) {
+    if (mode === 'individual') {
+      const nameA = document.getElementById('name-a').value || 'A';
+      const nameB = document.getElementById('name-b').value || 'B';
+      display.textContent = `${nameA} × ${nameB} - JOKE`;
+    } else {
+      const name = document.getElementById('ship-name').value || 'ShipName';
+      display.textContent = `${name} - JOKE`;
+    }
+    return;
+  }
+
   const romance = getSliderValue('romance');
   const sexuality = getSliderValue('sexuality');
   const toxicity = getSliderValue('toxicity');
@@ -86,7 +110,7 @@ function updateNamingDisplay() {
     const nameB = document.getElementById('name-b').value || 'B';
     display.textContent = `${nameA} × ${nameB} - ${letterCode}`;
   } else {
-    const name = document.getElementById('ship-name').value || 'Ship Name';
+    const name = document.getElementById('ship-name').value || 'ShipName';
     display.textContent = `${name} - ${letterCode}`;
   }
 }
